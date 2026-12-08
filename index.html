@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="生宸溪 Sia Sheng · 个人简历 / Résumé">
+  <meta name="theme-color" content="#f5edff">
+  <title>生宸溪 · Sia Sheng</title>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="content.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <main class="cover">
+    <header class="top">
+      <span class="wordmark">SIA SHENG</span>
+      <span class="rule" aria-hidden="true"></span>
+      <nav class="controls" aria-label="网站操作" data-label="controls">
+        <button type="button" id="language" aria-label="Switch to English">EN</button>
+        <button type="button" id="motion" aria-pressed="false" data-copy="reduced">减少动态</button>
+        <button type="button" id="share" data-copy="share">分享</button>
+      </nav>
+    </header>
+
+    <nav class="tickets" aria-label="简历栏目" data-label="sections">
+      <button type="button" class="ticket" data-section="work" aria-haspopup="dialog"><span class="ticket-index" aria-hidden="true">01</span><span data-copy="work">工作经历</span></button>
+      <button type="button" class="ticket" data-section="education" aria-haspopup="dialog"><span class="ticket-index" aria-hidden="true">02</span><span data-copy="education">教育经历</span></button>
+      <button type="button" class="ticket" data-section="projects" aria-haspopup="dialog"><span class="ticket-index" aria-hidden="true">03</span><span data-copy="projects">项目经历</span></button>
+      <button type="button" class="ticket" data-section="portfolio" aria-haspopup="dialog"><span class="ticket-index" aria-hidden="true">04</span><span data-copy="portfolio">个人作品</span></button>
+    </nav>
+
+    <section class="profile">
+      <div class="intro">
+        <h1>生宸溪<span lang="en">Sia Sheng</span></h1>
+        <div class="about"><span lang="en">About me</span><span lang="zh-CN">个人介绍</span></div>
+      </div>
+
+      <figure class="figure">
+        <div class="halo" aria-hidden="true"></div>
+        <img class="pose" id="pose" src="assets/pose-0.webp" alt="" width="840" height="840" fetchpriority="high">
+        <div class="video-window" id="video-window" hidden>
+          <video id="video" muted playsinline preload="none" aria-hidden="true"></video><canvas id="intro-canvas" width="560" height="560" aria-hidden="true"></canvas>
+        </div>
+      </figure>
+
+      <aside class="interests">
+        <h2 data-copy="interests">爱好</h2>
+        <ul>
+          <li data-copy="singing">唱歌</li><li data-copy="hiking">徒步</li>
+          <li data-copy="travel">旅行</li><li data-copy="tools">探索新工具</li>
+        </ul>
+        <p class="motto" lang="en">Stay Curious <span>Keep Study</span></p>
+      </aside>
+    </section>
+
+    <footer class="bottom">
+      <button type="button" id="play" data-copy="replay">重播开场</button>
+    </footer>
+  </main>
+  <dialog id="details" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" id="close" data-copy="close">关闭</button>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-head">
+      <h2 id="share-title" data-copy="share">分享</h2>
+      <button type="button" id="close-share" data-copy="close">关闭</button>
+    </div>
+    <div class="dialog-body">
+      <label for="share-url" data-copy="siteLink">网站链接</label>
+      <input type="url" id="share-url" readonly>
+      <p id="share-note"></p>
+    </div>
+  </dialog>
+  <p class="status" id="status" role="status" hidden></p>
+</body>
+</html>
