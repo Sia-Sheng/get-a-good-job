@@ -104,7 +104,7 @@ function stopPortrait() {
 
 const poses = tickets.map((ticket, index) => {
   const image = new Image();
-  image.src = `assets/pose-${index + 1}.webp`;
+  image.src = `./pose-${index + 1}.webp`;
   return image;
 });
 let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
@@ -181,7 +181,7 @@ function renderPose() {
   const ticket = details.open || introActive ? null : (pointerTicket || focusTicket);
   tickets.forEach((button) => button.classList.toggle('is-active', button === ticket));
   const image = ticket ? poses[tickets.indexOf(ticket)] : null;
-  const source = image?.naturalWidth ? image.getAttribute('src') : 'assets/pose-0.webp';
+  const source = image?.naturalWidth ? image.getAttribute('src') : './pose-0.webp';
   if (pose.getAttribute('src') !== source) pose.src = source;
 }
 
@@ -203,7 +203,7 @@ async function startIntro(manual = false) {
   introActive = true;
   play.textContent = t('skip');
   renderPose();
-  if (!video.hasAttribute('src')) video.src = 'assets/intro.mp4';
+  if (!video.hasAttribute('src')) video.src = './intro.mp4';
   video.muted = true;
   video.currentTime = 0;
   introTimer = setTimeout(() => { if (token === introToken) stopIntro(); }, 8500);
