@@ -44,8 +44,23 @@ window.resumeContent = {
     }
   ],
   // Add project entries in the same format as work entries.
-  projects: [],
+  projects: [
+    {
+      title: { zh: "海南岛国际电影节（第八届）", en: "Hainan Island International Film Festival (8th)" },
+      role: { zh: "产业活动组志愿者（论坛 & 大师班方向）", en: "Volunteer, Industry Program Team (Forums & Masterclasses)" },
+      dates: { zh: "2026.12 · 三亚", en: "Dec 2026, Sanya" },
+      bullets: [
+        { zh: "现场流程对接：协助论坛与大师班场次的流程衔接，把控嘉宾候场、上台、Q&A 环节的时间节点，保障 5 场产业活动按议程顺畅落地。", en: "Supported on-site coordination of five forum and masterclass sessions, managing backstage timing, stage cues, and Q&A flow to keep each session on schedule." },
+        { zh: "物料统筹与观众组织：负责现场物料清点与点位布置、观众签到与座位引导、提问环节秩序维护，确保现场有序。", en: "Checked and set up event materials, managed audience check-in and seating, and helped keep Q&A orderly." },
+        { zh: "嘉宾对接与引导：协助嘉宾接待与动线引导，对接现场工作人员需求，处理临时状况。", en: "Assisted with guest reception and on-site guidance, coordinated with event staff, and handled issues as they arose." }
+      ]
+    }
+  ],
   // Add { title: { zh: "名称", en: "Title" }, url: "https://…" } under the corresponding category.
   // Portfolio files can also use a relative path such as "assets/portfolio.pdf".
-  portfolio: { github: [], websites: [], files: [] }
+  portfolio: {
+    github: [{ title: { zh: "Sia-Sheng 的 GitHub 主页", en: "Sia-Sheng’s GitHub profile" }, url: "https://github.com/Sia-Sheng" }],
+    websites: [],
+    files: []
+  }
 };
