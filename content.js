@@ -60,6 +60,9 @@ window.resumeContent = {
   // Portfolio files can also use a relative path such as "assets/portfolio.pdf".
   portfolio: {
     github: [{ title: { zh: "Sia-Sheng 的 GitHub 主页", en: "Sia-Sheng’s GitHub profile" }, url: "https://github.com/Sia-Sheng" }],
-    files: []
+    files: [
+      { title: { zh: "MiniMax出海分析", en: "MiniMax Global Expansion Analysis" }, url: "./minimax-global-expansion.pdf" },
+      { title: { zh: "山下有松出海营销分析", en: "Songmont Global Marketing Analysis" }, url: "./songmont-global-marketing.pdf" }
+    ]
   }
 };
