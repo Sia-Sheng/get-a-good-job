@@ -153,11 +153,19 @@ function renderDetails(section) {
           let url;
           try { url = new URL(item.url, document.baseURI); } catch { return; }
           if (!['https:', 'http:', 'file:'].includes(url.protocol)) return;
-          const link = add(add(list, 'li'), 'a', localized(item.title));
+          const entry = add(list, 'li');
+          const link = add(entry, 'a', localized(item.title));
           link.href = url.href;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          if (category === 'files' && url.origin === location.origin) link.download = '';
+          if (category === 'files' && url.origin === location.origin) {
+            entry.append(' · ');
+            const label = lang === 'zh' ? '下载 PDF' : 'Download PDF';
+            const download = add(entry, 'a', label);
+            download.href = url.href;
+            download.download = localized(item.title) + '.pdf';
+            download.setAttribute('aria-label', label + ' — ' + localized(item.title));
+          }
         });
       }
     });
