@@ -14,7 +14,27 @@
   
 <header><a class="brand" href="#">✳ Sia Sheng</a><nav><a href="#cases" data-en="Journey">个人经历</a><a href="#research" data-en="Research">出海研究</a><a href="#work" data-en="Work">个人作品</a><a href="#festival" data-en="Volunteering">斜杠经历</a><a href="#interests" data-en="Interests">个人爱好</a></nav><button type="button" id="language" aria-label="Switch to English">EN</button>
         
-<a class="cta" href="mailto:scx20010315@163.com" data-en="Get in touch ↗">联系我 ↗</a></header>
+<button type="button" id="contact-open" class="cta" aria-haspopup="dialog" aria-controls="wechat" data-en="Get in touch ↗">联系我 ↗</button></header>
+<dialog id="wechat" aria-labelledby="wechat-title">
+<form method="dialog" class="dialog-head"><h2 id="wechat-title" data-en="WeChat ID">微信号</h2><button data-copy="close">关闭</button></form>
+<div style="text-align:center;padding:32px 12px"><div id="wechat-id" style="font:bold clamp(22px,5vw,34px) monospace;user-select:all;color:var(--purple)">shengchenxi003</div>
+<button type="button" class="cta" id="wechat-copy" style="margin-top:22px" aria-live="polite" data-en="Copy WeChat ID">复制微信号</button></div>
+</dialog>
+<script>
+(()=>{
+ const box=document.getElementById('wechat'),copy=document.getElementById('wechat-copy'),id=document.getElementById('wechat-id');
+ const en=()=>document.documentElement.lang==='en';
+ document.getElementById('contact-open').onclick=()=>{
+   copy.textContent=en()?'Copy WeChat ID':'复制微信号';
+   box.showModal();
+ };
+ box.onclick=e=>{if(e.target===box)box.close()};
+ copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(id.textContent);copy.textContent=en()?'Copied':'已复制'}
+   catch{const range=document.createRange();range.selectNodeContents(id);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);copy.textContent=en()?'Selected · Copy manually':'已选中，请手动复制'}
+ };
+})();
+</script>
 <main><section class="hero"><div><small>CONTENT　/　AI　/　GLOBAL　 /　 SIA SHENG</small>
 <h1 data-en="Hi, I’m Sia Sheng.">你好，我是生宸溪。</h1>
 <h2 data-en="Content, AI and the art of taking a business global.">关注内容、AI和出海，<br>关注如何把生意做向全球</h2>
