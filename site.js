@@ -353,8 +353,22 @@ function home(){
  });
 }
 home();language.addEventListener('click',home);
+const photo=element('#photo');
+document.querySelectorAll('.frame').forEach(frame=>frame.onclick=()=>{
+ photo.querySelector('img').alt='HIIFF';photo.querySelector('img').src=frame.firstElementChild.src;
+ photo.showModal();
+});
+photo.onclick=e=>{if(e.target===photo)photo.close()};
+
 (()=>{
 const album=element('#album'), L=(zh,en)=>lang==='zh'?zh:en;
+const walks=[
+ ['2026-06','昂蒂布','Antibes','4772 sea 8481 8507'],
+ ['2026-08','高黎贡山','Gaoligong Mountains','5108 5120 5134 5157'],
+ ['2026-08','虎跳峡','Tiger Leaping Gorge','5472 5479 5631 6196'],
+ ['2026-09','阿布吉措','Abuji Lake','6383 6464 6502 6550'],
+ ['2026-10','苍山','Cangshan','8159 8157 8156 8140']
+];
 function storage(action){
  return new Promise((resolve,reject)=>{
  const open=indexedDB.open('sia-global-albums',1);
@@ -453,8 +467,9 @@ $('#exit').onclick=()=>album.close();
 $('#dismiss').onclick=()=>viewer.close();
 const observer=new ResizeObserver(request);observer.observe(wall);
 album.addEventListener('close',()=>{observer.disconnect();cancelAnimationFrame(frame);album.classList.remove('travel-open');album.replaceChildren()},{once:true});
+const originals=key==='hiking'?walks.flatMap(([date,zh,en,list])=>list.split(' ').map(n=>({key,date,place:L(zh,en),src:'https://siasheng-media.ssheng0315-f1a.workers.dev/hike'+n+'.webp'}))):[];
 function update(rows,p='',y=''){
- data=rows.filter(r=>r.key===key).sort((a,b)=>a.date.localeCompare(b.date)).map(a=>({...a,date:a.date.slice(0,7)}));
+ data=[...originals,...rows.filter(r=>r.key===key)].sort((a,b)=>a.date.localeCompare(b.date)).map(a=>({...a,date:a.date.slice(0,7)}));
  render(data.some(r=>r.place===p)?p:'',data.some(r=>r.date.startsWith(y))?y:'');
 }
 const err=()=>say(L('操作失败，请检查浏览器存储空间或文件格式。','Check storage or file format.'));
@@ -475,7 +490,7 @@ $('#upload').onclick=()=>{form.elements[2].value=selected;yy.value=year||String(
 form.querySelector('button').onclick=()=>editor.close();
 async function save(batch,place){
  const rows=await storage(s=>batch.forEach(row=>s.put(row)));
- update(rows,place);say(L('已保存至当前浏览器','Saved in this browser'));
+ update(rows,place);say(L('已保存至当前浏览器，未公开','Saved in this browser'));
  if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
 }
 form.onsubmit=async e=>{
@@ -487,7 +502,7 @@ form.onsubmit=async e=>{
  }await save(batch);form.reset()}catch{err()}finally{$('#upload').disabled=false}
 };
 update([]);say(L('正在读取相册…','Loading…'));
-storage().then(rows=>{update(rows);say(L('照片仅保存在当前浏览器','Photos are saved only in this browser'))}).catch(err);
+storage().then(rows=>{update(rows);say(L('你新添加的照片仅自己可见，保存在当前浏览器','Photos you add stay in this browser'))}).catch(err);
 
 }
 })();
