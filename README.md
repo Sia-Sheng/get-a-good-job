@@ -1,12 +1,18 @@
 # 生宸溪 · Sia Sheng
 
-打开 `dist/index.html` 即可本地预览。部署到静态主机时，以 `dist` 为站点根目录。
+[浏览中英文个人网站](https://get-a-good-job.ssheng0315-f1a.workers.dev/)
 
-## 更新简历
+个人经历、出海研究、My World、电影节志愿经历和旅行与徒步相册。使用原生 HTML、CSS 和 JavaScript，无需构建。
 
-在 `dist/content.js` 修改内容。每条双语文案使用 `{ zh: "中文", en: "English" }`。
+## 本地运行
 
-- 在 `projects` 添加项目记录。字段与 `work` 一致，可填写 `title`、`role`、`dates` 和 `bullets`。
-- 在 `portfolio.github` 或 `portfolio.websites` 添加 `{ title: { zh: "名称", en: "Title" }, url: "https://…" }`。
-- 文件放入 `dist/assets`，在 `portfolio.files` 中填写标题和相对地址，例如 `assets/portfolio.pdf`。
-- 追加或修改后刷新本地页面。托管版本需要重新发布。
+在仓库根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，打开 http://127.0.0.1:8000/ 。部署时将仓库根目录作为静态站点目录。
+
+- 在 `index.html` 修改页面结构与双语介绍，在 `content.js` 维护作品链接。
+- 在 `site.js` 维护经历、相册和交互。在 `site.css` 调整布局和动画。
+- 旅行与徒步相册可按地点和年份筛选。新增照片仅保存到当前浏览器的 IndexedDB，不会提交到 GitHub 或同步给其他访客。清除站点数据、更换浏览器或更换域名后，原照片不会自动出现在新环境中。请保留原图。
+- 发布自己的版本前，请替换个人资料、联系方式、图片、视频和报告。
+
+## 许可
+
+MIT 许可仅适用于网站程序代码。个人信息、文案、照片、视频、作品和 PDF 报告不在开源许可范围内。

@@ -34,12 +34,12 @@ window.resumeContent = {
   education: [
     {
       title: { zh: "香港城市大学", en: "City University of Hong Kong" },
-      role: { zh: "电子商务硕士", en: "Master’s in Electronic Commerce" },
-      dates: { zh: "2022.08 – 2023.11", en: "Aug 2022 – Nov 2023" }
+      role: { zh: "电子商贸 · 理学硕士", en: "MSc in Electronic Commerce" },
+      dates: { zh: "2022.08 – 2023.10", en: "Aug 2022 – Oct 2023" }
     },
     {
-      title: { zh: "北京交通大学", en: "Beijing Jiaotong University" },
-      role: { zh: "通信工程本科", en: "Bachelor’s in Communications Engineering" },
+      title: { zh: "北京交通大学 / 英国兰卡斯特大学", en: "Beijing Jiaotong University / Lancaster University" },
+      role: { zh: "通信工程 · 工学学士", en: "BEng in Communications Engineering" },
       dates: { zh: "2018.08 – 2022.06", en: "Aug 2018 – Jun 2022" }
     }
   ],
@@ -66,3 +66,16 @@ window.resumeContent = {
     ]
   }
 };
+
+window.stats=[
+ ['3万+','个人账号内容点赞/收藏量','30K+','Likes and saves on my content'],
+ ['1亿+','操盘业务大促规模','100M+','Campaign scale'],
+ ['50+','对接客户数量','50+','Clients supported'],
+ ['600+','公域转私域获客量','600+','Leads brought into owned channels']
+];
+window.journey=[
+ ['2018.8 – 2022.6','北京交通大学 / 英国兰卡斯特大学','通信工程 · 工学学士','Beijing Jiaotong University / Lancaster University','BEng in Communications Engineering'],
+ ['2022.8 – 2023.10','香港城市大学','电子商贸 · 理学硕士','City University of Hong Kong','MSc in Electronic Commerce'],
+ ['2024.4 – 2026.6','美团闪购','商家及供给运营（鲜花品类）','Meituan Instashopping','Merchant & Supply Operations · Flowers','核心技能：商家管理、策略制定、激励机制设计、数据分析、AI 工作流提效','Merchant management, strategy, incentive design, data analysis and AI workflow automation'],
+ ['2026.6 – 至今','寻找方向','关注内容、AI、出海，希望参与从 0 到 1 把生意做向全球。','Exploring what’s next','I’m exploring content, AI and international growth. I’d love to help build a global business from day one.']
+];
