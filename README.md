@@ -1,6 +1,6 @@
 # 生宸溪 · Sia Sheng
 
-[浏览中英文个人网站](https://get-a-good-job.ssheng0315-f1a.workers.dev/)
+[浏览中英文个人网站](https://siasheng.ssheng0315-f1a.workers.dev/)
 
 个人经历、出海研究、My World、电影节志愿经历和旅行与徒步相册。使用原生 HTML、CSS 和 JavaScript，无需构建。
 
